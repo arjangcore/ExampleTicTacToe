@@ -1,31 +1,31 @@
-function assignSpace(space, owner) {
+function assignPlayer2Box(box, owner) {
   const image = document.createElement('img');
   image.src = owner === 'x' ? X_IMAGE_URL : O_IMAGE_URL;
-  space.appendChild(image);
+  box.appendChild(image);
 
-  const index = parseInt(space.dataset.index);
+  const index = parseInt(box.dataset.index);
   takenBoxes[index] = owner;
-  const indexToRemove = freeBoxes.indexOf(space);
+  const indexToRemove = freeBoxes.indexOf(box);
   freeBoxes.splice(indexToRemove, 1);
-  space.removeEventListener('click', changeToX);
+  box.removeEventListener('click', changeToX);
 }
 
 function changeToX(event) {
-  assignSpace(event.currentTarget, 'x');
+  assignPlayer2Box(event.currentTarget, 'x');
 
   if (isGameOver()) {
     displayWinner();
   } else {
-    computerChooseO();
+    computerPlay();
   }
 }
 
-function computerChooseO() {
-  const allBoxes  = document.querySelectorAll('#grid div');
+function computerPlay() {
+  //const allBoxes  = document.querySelectorAll('#grid div');
   const index = Math.floor(Math.random() * freeBoxes.length);
-  const freeSpace = freeBoxes[index];
+  const freeBox = freeBoxes[index];
 
-  assignSpace(freeSpace, 'o');
+  assignPlayer2Box(freeBox, 'o');
 
   if (isGameOver()) {
     displayWinner();
